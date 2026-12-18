@@ -3,7 +3,7 @@
 import { motion } from 'motion/react'
 import { Card } from './ui/card'
 import { Button } from './ui/button'
-import { ExternalLink, Github } from 'lucide-react'
+import { BriefcaseBusiness, ExternalLink, Github, Package } from 'lucide-react'
 import { ImageWithFallback } from './figma/ImageWithFallback'
 import SDMS from './images/SDMS.jpg'
 import NBS from './images/NBS.jpg'
@@ -19,6 +19,24 @@ export function ProjectsSection() {
       github: 'https://github.com/Sibonel0/fragrance1',
       live: '#',
       featured: true
+    },
+    {
+      title: 'Job Application Tracker',
+      description: 'A local-first job search tracker with application management, status history, interview scheduling, statistics, and CSV export. Built and validated using my custom multi-agent software development framework.',
+      image: '',
+      technologies: ['Python', 'Flask', 'SQLite', 'JavaScript'],
+      github: 'https://github.com/Sibonel0/Job-Application-Tracker',
+      live: '',
+      featured: false
+    },
+    {
+      title: 'Inventory Management System',
+      description: 'A Flask inventory application with product management, stock movements, current stock calculations, search, and low-stock alerts. Developed and validated using my custom multi-agent software development framework.',
+      image: '',
+      technologies: ['Python', 'Flask', 'SQLite', 'JavaScript'],
+      github: 'https://github.com/Sibonel0/Create-Inventory-Management-System',
+      live: '',
+      featured: false
     },
     {
       title: 'Supplier Database Management System',
@@ -170,25 +188,38 @@ export function ProjectsSection() {
             >
               <Card className="group bg-white/5 backdrop-blur-xl border-white/20 shadow-2xl shadow-black/30 hover:bg-white/10 hover:border-white/30 hover:shadow-cyan-500/10 transition-all duration-300 h-full">
                 <div className="relative overflow-hidden">
-                  <ImageWithFallback
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
+                  {project.image ? (
+                    <ImageWithFallback
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="h-48 flex items-center justify-center bg-gradient-to-br from-emerald-900/50 via-gray-900 to-blue-900/50" aria-hidden="true">
+                      {project.title === 'Job Application Tracker' ? (
+                        <BriefcaseBusiness className="w-20 h-20 text-emerald-300/80" strokeWidth={1.25} />
+                      ) : (
+                        <Package className="w-20 h-20 text-blue-300/80" strokeWidth={1.25} />
+                      )}
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                   <div className="absolute top-3 right-3 flex space-x-2">
                     <a
                       href={project.github}
+                      aria-label={`View ${project.title} on GitHub`}
                       className="w-8 h-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-emerald-500/30 hover:border-emerald-500/50 transition-all duration-300"
                     >
                       <Github className="w-4 h-4" />
                     </a>
-                    <a
-                      href={project.live}
-                      className="w-8 h-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-emerald-500/30 hover:border-emerald-500/50 transition-all duration-300"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        className="w-8 h-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-emerald-500/30 hover:border-emerald-500/50 transition-all duration-300"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
                   </div>
                 </div>
                 
